@@ -1,0 +1,178 @@
+
+print("Sistema de Gestion de habitaciones hotel")
+
+ 
+
+class Habitacion:
+    def __init__(self, cedula, nombre, habitacion_num):
+        self.cedula = cedula
+        self.nombre = nombre
+        self.habitacion_num = habitacion_num
+        self.fecha_ingreso = self.fecha_ingreso
+        self.fecha_salida = None
+        self.siguiente = None
+
+class ListaHabitaciones:
+    def __init__(self):
+        self.cabeza = None
+
+    def agregar_habitacion(self, numero,):
+        if self.buscar_habitacion(numero):
+            print(f" Habitación {numero} ya esta en la lista.")
+            return
+        nueva = Habitacion(numero)
+        if not self.cabeza:
+            self.cabeza = nueva
+        else:
+            actual = self.cabeza
+            while actual.siguiente:
+                actual = actual.siguiente
+            actual.siguiente = nueva
+        print(f"  La Habitación {numero} ha sido agregada.")
+
+def buscar_habitacion(self, numero):
+        actual = self.cabeza
+        while actual:
+            if actual.numero == numero:
+                return actual
+            actual = actual.siguiente
+        return None
+
+def listar_disponibles(self):
+        actual = self.cabeza
+        print(" Habitaciones disponibles:")
+        vacio = True
+        while actual:
+            if actual.disponible:
+                print(f"numero {actual.numero} ")
+                vacio = False
+            actual = actual.siguiente
+        if vacio:
+            print("Por el momento No hay habitaciones disponibles.")
+
+def listar_ocupadas(self):
+        actual = self.cabeza
+        print("Habitaciones ocupadas:")
+        vacio = True
+        while actual:
+            if not actual.disponible:
+                print(f"Numero {actual.numero} ")
+                vacio = False
+            actual = actual.siguiente
+        if vacio:
+            print("Por el momento no hay habitaciones ocupadas.")
+#---------------------------------------------------------------------------
+
+class ListaHuespedes:
+    def __init__(self):
+        self.cabeza = None
+
+    def registrar_entrada(self, cedula, nombre, habitacion_num):
+        nuevo = Habitacion(cedula, nombre, habitacion_num)
+        if not self.cabeza:
+            self.cabeza = nuevo
+        else:
+            actual = self.cabeza
+            while actual.siguiente:
+                actual = actual.siguiente
+            actual.siguiente = nuevo
+        print(f" Huésped {nombre} registrado en habitación {habitacion_num}.")
+
+    def registrar_salida(self, cedula):
+        actual = self.cabeza
+        while actual:
+            if actual.cedula == cedula and actual.fecha_salida is None:
+                print(f" Huésped {actual.nombre} ha salido.")
+                return actual
+            actual = actual.siguiente
+        print(" El Huésped ya salió de la habitacion.")
+        return None
+
+    def consulta_individual(self, cedula):
+        actual = self.cabeza
+        while actual:
+            if actual.cedula == cedula:
+                self.mostrar_info(actual)
+                return
+            actual = actual.siguiente
+        print(" Huésped no encontrado.")
+
+    def consulta_total_por_cedula(self):
+        print(" Consulta total por cédula:")
+        actual = self.cabeza
+        while actual:
+            self.mostrar_info(actual)
+            actual = actual.siguiente
+
+    def consulta_total_por_llegada(self):
+        print("\ Consulta total por orden de llegada:")
+        self.consulta_total_por_cedula()
+
+    def mostrar_info(self, huesped):
+        print(f"Cédula: {huesped.cedula} | Nombre: {huesped.nombre} | Habitación: {huesped.habitacion_num} | Ingreso: {huesped.fecha_ingreso} | Salida: {huesped.fecha_salida}")
+
+
+
+
+
+
+
+
+# Menú principal
+def menu():
+    habitaciones = ListaHabitaciones()
+    huespedes = ListaHuespedes()
+
+    # Habitaciones iniciales
+    habitaciones.agregar_habitacion(101 )
+    habitaciones.agregar_habitacion(102)
+    habitaciones.agregar_habitacion(201)
+
+    while True:
+        print("\ menu para gestionar el hotel ")
+        print("1. Registrar entrada de huésped")
+        print("2. Registrar salida de huésped")
+        print("3. Consultas de huéspedes")
+        print("4. Consultas de habitaciones")
+        print("5. Salir")
+
+        opcion = input("Ingrese una opción: ")
+
+        if opcion == "1":
+            try:
+                cedula = input("Cédula: ")
+                nombre = input("Nombre: ")
+                num_hab = int(input("Número de habitación: "))
+                hab = habitaciones.buscar_habitacion(num_hab)
+                if hab and hab.disponible:
+                    hab.disponible = False
+                    huespedes.registrar_entrada(cedula, nombre, num_hab)
+                else:
+                    print(" Habitación no disponible o no existe.")
+            except ValueError:
+                print(" Entrada inválida.")
+
+        elif opcion == "2":
+            cedula = input("Cédula del huésped: ")
+            huesped = huespedes.registrar_salida(cedula)
+            if huesped:
+                hab = habitaciones.buscar_habitacion(huesped.habitacion_num)
+                if hab:
+                    hab.disponible = True
+
+        elif opcion == "3":
+            print("\n1. Consulta individual")
+            print("2. Consulta total por cédula")
+            print("3. Consulta total por orden de llegada")
+            sub = input("Seleccione: ")
+            if sub == "1":
+                cedula = input("Cédula: ")
+                huespedes.consulta_individual(cedula)
+            elif sub == "2":
+                huespedes.consulta_total_por_cedula()
+            elif sub == "3":
+                huespedes.consulta_total_por_llegada()
+
+        elif opcion == "4":
+            print("\n1. Habitaciones disponibles")
+            print("2. Habitaciones ocupadas")
