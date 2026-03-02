@@ -1,3 +1,4 @@
+#Elias Arrieta Olivero 2250952
 print("Sistema de gestión hotel")
 
 class Habitacion:
@@ -90,6 +91,26 @@ class ListaHuespedes:
         else:
             print(" Huésped no encontrado")
             return None
+        
+    def eliminar_huesped(self, cedula):
+     if self.cabeza is None:
+        return None
+
+     if self.cabeza.cedula == cedula:
+        eliminado = self.cabeza
+        self.cabeza = self.cabeza.siguiente
+        return eliminado
+
+     actual = self.cabeza
+     while actual.siguiente:
+        if actual.siguiente.cedula == cedula:
+            eliminado = actual.siguiente
+            actual.siguiente = actual.siguiente.siguiente
+            return eliminado
+        actual = actual.siguiente
+
+     return None
+    
 
     def consulta_individual(self, cedula):
         huesped = self.buscar_huesped(cedula)
@@ -125,9 +146,10 @@ while True:
     print("2.Registrar Salida ")
     print("3.Consulta de Habitaciones")
     print("4.Consulta de huepedes")
+    print("5.Salir del programa")
 
     opcion=int(input("Ingresa una opcion: "))
-    while opcion<1 or opcion>4:
+    while opcion<1 or opcion>5:
         opcion=int(input(("Ingresa una opcion: ")))
 
     if opcion==1:
@@ -149,7 +171,7 @@ while True:
 
      cedula = input("Cédula del huésped: ")
 
-     huesped = Listaparahuespedes.buscar_huesped(cedula)
+     huesped = Listaparahuespedes.eliminar_huesped(cedula)
 
      if huesped:
         habi = Listaparahabitaciones.buscar_habitacion(huesped.habitacion)
