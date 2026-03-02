@@ -144,8 +144,8 @@ print("Menú ")
 while True:
     print("1.Registrar entrada ")
     print("2.Registrar Salida ")
-    print("3.Consulta de Habitaciones")
-    print("4.Consulta de huepedes")
+    print("3.Consulta de huepedes")
+    print("4.Consulta de Habitaciones")
     print("5.Salir del programa")
 
     opcion=int(input("Ingresa una opcion: "))
